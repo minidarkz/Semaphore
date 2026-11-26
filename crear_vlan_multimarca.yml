@@ -1,0 +1,25 @@
+---
+- name: Configurar VLAN 90 en Switch Cisco IOL
+  hosts: cisco_switches
+  gather_facts: no
+  tasks:
+    - name: Crear VLAN 90 en Cisco
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: 90
+            name: Automatizacion_Ansible
+            state: active
+        state: merged
+
+- name: Crear objeto de red en FortiGate
+  hosts: fortigates
+  gather_facts: no
+  tasks:
+    - name: Crear Address Object para VLAN 90
+      fortinet.fortios.fortios_firewall_address:
+        vdom: "root"
+        state: "present"
+        firewall_address:
+          name: "Red_VLAN_90"
+          subnet: "192.168.90.0 255.255.255.0"
+          comment: "Creado desde Semaphore UI"
